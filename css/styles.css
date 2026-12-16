@@ -1,0 +1,194 @@
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.96);
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --font-size-verse: 16px;
+}
+
+body.theme-sepia {
+  --bg-page: #f4ecd8;
+  --bg-card: #fbf6e9;
+  --bg-header: rgba(251, 246, 233, 0.96);
+  --bg-subtle: #ede2c6;
+  --text-main: #3b2f1e;
+  --text-muted: #6b583e;
+  --border-color: #dfd0b2;
+  --accent: #854d0e;
+  --accent-soft: #fef3c7;
+}
+
+body.theme-dark {
+  --bg-page: #0b1120;
+  --bg-card: #131c31;
+  --bg-header: rgba(19, 28, 49, 0.96);
+  --bg-subtle: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #26334d;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+.app-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+}
+
+.verse-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+}
+
+.verse-card.highlight-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.verse-text {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: var(--font-size-verse);
+  line-height: 1.72;
+  white-space: pre-line;
+}
+
+/* Resaltado interactivo de concordancias dentro del texto del versículo */
+.conc-inline-link {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 2px dotted var(--accent);
+  border-radius: 4px;
+  padding: 0 3px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.conc-inline-link:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.subtle-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+select, button, input {
+  font-family: 'Inter', sans-serif;
+}
+
+.custom-select {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+/* Cajón desplegable móvil / tablet */
+.controls-drawer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.2s ease;
+}
+
+.controls-drawer.open {
+  max-height: 620px;
+  opacity: 1;
+  padding-top: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+
+@media (min-width: 1025px) {
+  .controls-drawer {
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    padding-top: 0.65rem;
+  }
+}
+
+/* Flechas flotantes laterales en escritorio (>= 1025px) */
+.desktop-nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 46px;
+  height: 76px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1025px) {
+  .desktop-nav-arrow {
+    display: flex;
+  }
+}
+
+.desktop-nav-arrow:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.desktop-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.desktop-nav-left {
+  left: 12px;
+  border-radius: 14px;
+}
+
+.desktop-nav-right {
+  right: 12px;
+  border-radius: 14px;
+}
+
+/* Animación de transición de capítulo */
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chapter-animate {
+  animation: slideFadeIn 0.25s ease-out;
+}
+  
