@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Comparativo — Libro de Mormón (FIGS + PT)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-light min-h-screen flex flex-col">
+
+  <!-- Encabezado Fijo Compacto -->
+  <header class="app-header sticky top-0 z-40 px-3 sm:px-6 py-2.5 shadow-sm">
+    <div class="max-w-7xl mx-auto">
+      <!-- Fila 1: Marca, Concordancias, Idioma y Botón Desplegable Móvil -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shrink-0">BM</span>
+          <div class="truncate">
+            <h1 id="ui-app-title" class="text-sm sm:text-base font-bold tracking-tight truncate">Estudio Comparativo</h1>
+            <p id="ui-app-subtitle" class="hidden sm:block text-xs opacity-75 truncate">Edición 1920 • Literal • Dinámica (FIGS + PT)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Botón Índice de Concordancias -->
+          <button id="btnOpenConcIndex" type="button" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium subtle-box hover:opacity-90 flex items-center gap-1.5">
+            <span>📖</span>
+            <span id="ui-conc-btn">Concordancias</span>
+          </button>
+
+          <!-- Selector de Idioma FIGS + PT -->
+          <select id="langSelector" aria-label="Idioma" class="custom-select rounded-lg px-2 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            <option value="es">ES • Español</option>
+            <option value="pt">PT • Português</option>
+            <option value="fr">FR • Français</option>
+            <option value="it">IT • Italiano</option>
+            <option value="de">DE • Deutsch</option>
+          </select>
+
+          <!-- Botón Opciones (solo visible hasta 1024px) -->
+          <button id="btnToggleDrawer" type="button" class="lg:hidden relative px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white flex items-center gap-1">
+            <span id="ui-options-btn">Opciones</span>
+            <span id="drawerChevron" class="text-[10px]">▼</span>
+            <span id="drawerFilterDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Navegación de Libro y Capítulo (sin flechas en barra superior) -->
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <select id="bookSelector" aria-label="Libro" class="custom-select rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium w-full truncate cursor-pointer"></select>
+        <select id="chapterSelector" aria-label="Capítulo" class="custom-select rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium w-full truncate cursor-pointer"></select>
+      </div>
+
+      <!-- Cajón Desplegable de Herramientas de Estudio -->
+      <div id="controlsDrawer" class="controls-drawer">
+        <div class="pt-2 mt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <!-- Columnas activas y extras -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="chkColEn" checked class="rounded text-blue-600" />
+              <span id="ui-chk-en">Original (1920)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="chkColLit" checked class="rounded text-blue-600" />
+              <span id="ui-chk-lit">Literal</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="chkColDyn" checked class="rounded text-blue-600" />
+              <span id="ui-chk-dyn">Dinámica</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="chkNotes" checked class="rounded text-blue-600" />
+              <span id="ui-chk-notes">Notas</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="chkRefs" checked class="rounded text-blue-600" />
+              <span id="ui-chk-refs">Referencias</span>
+            </label>
+          </div>
+
+          <!-- Fuente, Tema y Gestión JSON -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600">
+              <button id="btnFontDec" type="button" class="px-2 py-1 subtle-box font-semibold" title="Reducir letra">A-</button>
+              <button id="btnFontInc" type="button" class="px-2 py-1 subtle-box font-semibold" title="Aumentar letra">A+</button>
+            </div>
+
+            <div class="inline-flex rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600">
+              <button type="button" data-theme-btn="light" id="ui-theme-light" class="px-2 py-1 subtle-box font-medium">Claro</button>
+              <button type="button" data-theme-btn="sepia" id="ui-theme-sepia" class="px-2 py-1 subtle-box font-medium">Sepia</button>
+              <button type="button" data-theme-btn="dark" id="ui-theme-dark" class="px-2 py-1 subtle-box font-medium">Oscuro</button>
+            </div>
+
+            <button id="btnOpenImport" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700">
+              + <span id="ui-add-btn">Agregar Capítulo</span>
+            </button>
+            <button id="btnExportJson" type="button" class="px-2.5 py-1 rounded-lg subtle-box font-medium hover:opacity-90">
+              <span id="ui-export-btn">Exportar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flechas Flotantes Laterales en Escritorio (>= 1025px) -->
+  <button id="desktopPrevBtn" type="button" class="desktop-nav-arrow desktop-nav-left" aria-label="Anterior">‹</button>
+  <button id="desktopNextBtn" type="button" class="desktop-nav-arrow desktop-nav-right" aria-label="Siguiente">›</button>
+
+  <!-- Área Principal de Lectura (con soporte de gestos táctiles en móvil/tablet) -->
+  <main id="readerTouchArea" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-16 py-5">
+    <!-- Encabezado del Capítulo Actual -->
+    <div class="mb-5 text-center">
+      <span id="chapterBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-2" style="background-color: var(--accent-soft); color: var(--accent);"></span>
+      <h2 id="chapterTitle" class="text-lg sm:text-2xl font-bold max-w-3xl mx-auto leading-snug"></h2>
+      <p id="swipeHintMobile" class="lg:hidden text-[11px] opacity-60 mt-1.5">Desliza ← o → para cambiar de capítulo</p>
+    </div>
+
+    <!-- Encabezados de Columnas en Escritorio -->
+    <div id="columnHeadersGrid" class="hidden md:grid gap-4 mb-3 px-4 py-2.5 rounded-xl subtle-box text-xs font-bold uppercase tracking-wider">
+      <div id="colHeaderEn">Original (English 1920)</div>
+      <div id="colHeaderLit">Traducción Literal</div>
+      <div id="colHeaderDyn">Adaptación Dinámica</div>
+    </div>
+
+    <!-- Contenedor de Versículos -->
+    <div id="versesContainer" class="space-y-4"></div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="py-5 text-center text-xs opacity-70 border-t border-slate-200/60 dark:border-slate-800">
+    <p id="ui-footer-text">Texto base en inglés: Edición de dominio público (1920) • Traducciones comparativas FIGS + PT</p>
+  </footer>
+
+  <!-- Toast Flotante -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- Modal 1: Índice Global de Concordancias (Temático y Léxico) -->
+  <div id="conc-index-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="verse-card w-full max-w-3xl max-h-[86vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="ui-conc-modal-title" class="text-base sm:text-lg font-bold">Índice de Concordancias</h3>
+          <p id="ui-conc-modal-sub" class="text-xs opacity-75">Explora temas doctrinales, personajes y conceptos clave</p>
+        </div>
+        <button id="btnCloseConcIndex" type="button" class="w-8 h-8 rounded-lg subtle-box font-bold">✕</button>
+      </div>
+
+      <div class="p-3 sm:px-6 border-b border-slate-200 dark:border-slate-700 space-y-2.5">
+        <input id="concSearchInput" type="text" placeholder="Filtrar tema o palabra..." class="w-full custom-select rounded-xl px-3.5 py-2 text-sm" />
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-conc-cat="all" class="conc-cat-btn px-3 py-1 rounded-full font-semibold bg-blue-600 text-white">Todos</button>
+          <button type="button" data-conc-cat="doctrine" class="conc-cat-btn px-3 py-1 rounded-full font-medium subtle-box">Doctrina y Promesas</button>
+          <button type="button" data-conc-cat="people" class="conc-cat-btn px-3 py-1 rounded-full font-medium subtle-box">Personajes</button>
+          <button type="button" data-conc-cat="places" class="conc-cat-btn px-3 py-1 rounded-full font-medium subtle-box">Lugares y Objetos</button>
+        </div>
+      </div>
+
+      <div id="concIndexList" class="p-4 sm:px-6 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Overlay de Vista Previa de Referencias Cruzadas -->
+  <div id="refs-modal-overlay" class="fixed inset-0 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" style="z-index: 75;">
+    <div class="verse-card w-full max-w-2xl max-h-[84vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="refsModalTitle" class="text-base sm:text-lg font-bold">Referencias Cruzadas</h3>
+          <p id="refsModalSubtitle" class="text-xs opacity-75">Toca una tarjeta si deseas navegar hacia ese pasaje</p>
+        </div>
+        <button id="btnCloseRefsModal" type="button" class="w-8 h-8 rounded-lg subtle-box font-bold">✕</button>
+      </div>
+      <div id="refsModalBody" class="p-4 sm:px-6 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Importar / Agregar Capítulo JSON -->
+  <div id="import-modal-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="verse-card w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+        <h3 id="ui-import-title" class="text-base sm:text-lg font-bold">Agregar o Fusionar Capítulo (JSON)</h3>
+        <button id="btnCloseImportModal" type="button" class="w-8 h-8 rounded-lg subtle-box font-bold">✕</button>
+      </div>
+      <div class="p-4 sm:px-6 space-y-3">
+        <p id="ui-import-desc" class="text-xs opacity-80">Pega el bloque JSON en formato multilingüe v2 o clásico. Se fusionará automáticamente sin borrar los idiomas previos.</p>
+        <textarea id="jsonImportTextarea" rows="9" class="w-full custom-select rounded-xl p-3 font-mono text-xs" placeholder='{"book_id":"1nephi","chapter":3}'></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="btnResetDatabase" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-red-600 border border-red-300 hover:bg-red-50">
+            Restaurar datos base
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btnCancelImport" type="button" class="px-3.5 py-1.5 rounded-lg subtle-box text-xs font-semibold">Cancelar</button>
+            <button id="btnConfirmImport" type="button" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Guardar Capítulo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
