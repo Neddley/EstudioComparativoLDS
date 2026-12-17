@@ -444,7 +444,7 @@ function renderVerses(highlightVerseNum = null) {
 
     // Mostrar pie de etiquetas solo si no hay concordancias en línea o si hay notas
     const hasInline = state.showRefs && inlineList.length > 0;
-    const showBottomChips = state.showRefs && refsList.length > 0 && !hasInline;
+    const showBottomChips = state.showRefs && refsList.length > 0;
     const showMetaFooter = (state.showNotes && noteText) || showBottomChips;
     let metaHtml = "";
     if (showMetaFooter) {
